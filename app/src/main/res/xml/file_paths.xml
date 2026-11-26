@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Папки, файлы из которых можно отдавать другим приложениям через FileProvider -->
+<paths>
+    <external-files-path
+        name="recordings"
+        path="Music/" />
+</paths>

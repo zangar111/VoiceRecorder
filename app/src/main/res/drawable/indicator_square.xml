@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Выбранный вариант — залитый красный квадрат, остальные — пустая рамка -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <shape>
+            <solid android:color="@color/signal" />
+            <corners android:radius="1dp" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <stroke android:width="@dimen/hairline" android:color="@color/ink_muted" />
+            <corners android:radius="1dp" />
+        </shape>
+    </item>
+</selector>

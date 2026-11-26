@@ -1,0 +1,46 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Веб-версия: локальный ключ DeepSeek
+web/config.local.js
+
+# Сборка Android
+/app/build
+build/
+*.apk
+*.aab
+
+# Подписи и секреты
+*.jks
+*.keystore
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+
+# Cloudflare Wrangler (локальный кэш)
+.wrangler/
+
+# Модели Vosk большие, скачиваются скриптом web/tools/get-models.bat
+web/models/*.tar.gz
+web/models/*.zip
+
+# Отладочные логи
+screenshots/*.txt
+*.log
+
+# Настройки Android Studio
+.idea/

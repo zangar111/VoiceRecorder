@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Поле ввода для диалога переименования -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="@dimen/space_l"
+    android:paddingTop="@dimen/space_s"
+    android:paddingEnd="@dimen/space_l">
+
+    <EditText
+        android:id="@+id/etName"
+        style="@style/Text.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="@color/ink_muted"
+        android:importantForAutofill="no"
+        android:inputType="text"
+        android:maxLength="80"
+        android:selectAllOnFocus="true"
+        android:singleLine="true" />
+</FrameLayout>

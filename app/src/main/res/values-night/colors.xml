@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Тёмная версия: графит вместо бумаги, те же имена цветов -->
+    <color name="paper">#141312</color>
+    <color name="panel">#1E1D1B</color>
+    <color name="ink">#EAE5DA</color>
+    <color name="ink_muted">#8F887C</color>
+    <color name="hairline">#34312D</color>
+    <color name="signal">#FF5A2D</color>
+    <color name="wave_idle">#4B4740</color>
+</resources>

@@ -1,0 +1,148 @@
+<resources>
+    <string name="app_name">Диктофон</string>
+
+    <!-- Экран записи -->
+    <string name="brand">VR-1</string>
+    <string name="title_recorder">Диктофон</string>
+    <string name="action_settings">Настройки</string>
+    <string name="state_ready">Готов</string>
+    <string name="state_recording">Запись</string>
+    <string name="state_paused">Пауза</string>
+    <string name="label_input">Вход · Микрофон</string>
+    <string name="btn_pause">Пауза</string>
+    <string name="btn_resume">Дальше</string>
+    <string name="btn_record">Запись</string>
+    <string name="btn_stop">Стоп</string>
+    <string name="btn_list">Записи</string>
+    <string name="hint_idle">Нажмите на круг, чтобы начать</string>
+    <string name="saved_prefix">Сохранено ·</string>
+    <string name="too_short">Запись слишком короткая, файл не сохранён</string>
+    <string name="no_mic">Без доступа к микрофону запись невозможна</string>
+    <string name="record_error">Не удалось начать запись</string>
+
+    <string name="label_transcript">Текст</string>
+    <string name="asr_off_hint">Распознавание речи выключено. Включить в настройках →</string>
+    <string name="asr_no_model_hint">Модель «%1$s» не скачана. Скачать в настройках →</string>
+    <string name="asr_waiting">Говорите — текст появится здесь…</string>
+    <string name="asr_format">AAC · 16 кГц · моно · распознавание</string>
+    <string name="asr_format_online">AAC · 16 кГц · моно · онлайн-распознавание</string>
+    <string name="asr_no_online_hint">Онлайн-распознавание недоступно на этом телефоне. Выбрать Vosk в настройках →</string>
+    <string name="online_err_network">Нет связи с сервером распознавания — звук пишется, текст продолжится, когда появится интернет</string>
+    <string name="online_err_lang">Этот язык не поддерживается онлайн-распознаванием — выберите Vosk в настройках</string>
+    <string name="online_err_other">Онлайн-распознавание не отвечает — звук пишется, пробую снова…</string>
+    <string name="asr_ready">Текст появится здесь во время записи</string>
+
+    <!-- Уведомление -->
+    <string name="channel_name">Запись звука</string>
+    <string name="notif_recording">Идёт запись</string>
+    <string name="notif_paused">Запись на паузе</string>
+    <string name="notif_stop">Стоп</string>
+    <string name="notif_pause">Пауза</string>
+    <string name="notif_resume">Продолжить</string>
+    <string name="notif_mark">Метка</string>
+    <string name="marks_count">Метки %1$d</string>
+    <string name="btn_mark">Метка</string>
+    <string name="mark_added">Метка %1$s</string>
+    <string name="label_marks">Метки</string>
+    <string name="search_hint">слово из текста или название</string>
+    <string name="search_label">Поиск</string>
+    <string name="search_clear">Сброс</string>
+    <string name="search_empty">Ничего не найдено</string>
+    <string name="speed">Скорость</string>
+
+    <!-- Список записей -->
+    <string name="title_list">Записи</string>
+    <string name="empty_list">Пока пусто.\nЗаписи появятся здесь.</string>
+    <string name="menu_rename">Переименовать</string>
+    <string name="menu_share">Поделиться</string>
+    <string name="menu_delete">Удалить</string>
+    <string name="rename_title">Новое имя</string>
+    <string name="rename_bad">Такое имя не подходит или уже занято</string>
+    <string name="delete_title">Удалить запись?</string>
+    <string name="delete_message">Файл будет удалён без возможности восстановления.</string>
+    <string name="cancel">Отмена</string>
+    <string name="ok">Готово</string>
+    <string name="share_title">Отправить запись</string>
+    <string name="play_error">Не удалось воспроизвести файл</string>
+    <string name="back">Назад</string>
+    <string name="more">Действия</string>
+    <string name="play">Воспроизвести</string>
+
+    <!-- Настройки -->
+    <string name="title_settings">Настройки</string>
+    <string name="section_quality">Качество записи</string>
+    <string name="section_theme">Оформление</string>
+    <string name="preset_speech">Речь</string>
+    <string name="preset_standard">Стандарт</string>
+    <string name="preset_high">Высокое</string>
+    <string name="preset_speech_spec">AAC · 22 кГц · 64 кбит/с · моно</string>
+    <string name="preset_standard_spec">AAC · 44.1 кГц · 128 кбит/с · моно</string>
+    <string name="preset_high_spec">AAC · 48 кГц · 192 кбит/с · стерео</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="section_asr">Распознавание речи</string>
+    <string name="asr_off">Выключено</string>
+    <string name="asr_engine">Движок</string>
+    <string name="asr_language">Язык</string>
+    <string name="engine_vosk">Vosk · без интернета</string>
+    <string name="engine_vosk_spec">модель скачивается один раз и работает офлайн</string>
+    <string name="engine_online">Онлайн · через интернет</string>
+    <string name="engine_online_spec">системное распознавание Android (Google)</string>
+    <string name="engine_online_old">нужен Android 13 или новее</string>
+    <string name="engine_online_missing">на телефоне нет службы распознавания (Google)</string>
+    <string name="online_lang_status">через интернет · %1$s</string>
+    <string name="asr_note_online">Звук отправляется на серверы Google, поэтому нужен интернет. Без сети звук всё равно записывается, а текст продолжится, когда связь вернётся. Время слов для караоке — точное, если его даёт распознаватель (Android 14+), иначе примерное.</string>
+    <string name="asr_note">Модели работают без интернета и хранятся на устройстве. При распознавании звук пишется в 16 кГц моно — от пресета качества зависит только битрейт.</string>
+    <string name="model_download">Скачать</string>
+    <string name="model_cancel">Отмена</string>
+    <string name="model_delete">Удалить</string>
+    <string name="model_not_loaded">Не скачана · ~%1$d МБ</string>
+    <string name="model_failed">Ошибка загрузки · повторите</string>
+    <string name="model_loading">Загрузка · %1$d%%</string>
+    <string name="model_unpacking">Распаковка · %1$d%%</string>
+    <string name="model_ready">Скачана · %1$s</string>
+    <string name="model_delete_title">Удалить модель?</string>
+    <string name="model_delete_message">Распознавание на этом языке перестанет работать, пока модель не будет скачана снова.</string>
+    <string name="model_busy">Сейчас идёт запись — удалите модель после остановки</string>
+
+    <!-- Текст записи в списке -->
+    <string name="text_expand">Развернуть</string>
+    <string name="text_collapse">Свернуть</string>
+    <string name="text_copy">Копировать</string>
+    <string name="text_share">Поделиться</string>
+    <string name="text_copied">Текст скопирован</string>
+    <string name="share_text_title">Отправить текст</string>
+
+    <!-- ИИ (DeepSeek) -->
+    <string name="section_ai">ИИ · DeepSeek</string>
+    <string name="ai_key_hint">API-ключ DeepSeek (sk-…)</string>
+    <string name="ai_key_builtin">встроенный ключ</string>
+    <string name="ai_key_show">Показать</string>
+    <string name="ai_key_hide">Скрыть</string>
+    <string name="ai_check">Проверить</string>
+    <string name="ai_checking">Проверяю…</string>
+    <string name="ai_check_ok">Ключ работает</string>
+    <string name="ai_check_fail">Ошибка: %1$s</string>
+    <string name="ai_check_offline">Нет сети</string>
+    <string name="ai_key_empty">Введите ключ</string>
+    <string name="ai_auto">Краткое содержание после записи</string>
+    <string name="ai_auto_note">Текст записи отправляется в DeepSeek</string>
+    <string name="ai_note">Ключ хранится только на этом устройстве и не попадает в резервные копии. Ключ создаётся на platform.deepseek.com. Отправляется только распознанный текст, не звук.</string>
+    <string name="ai_too_short">текст слишком короткий</string>
+    <string name="ai_reason_no_key">нет ключа</string>
+    <string name="ai_reason_offline">нет сети</string>
+    <string name="ai_reason_empty">пустой ответ</string>
+    <string name="ai_status_queued">ИИ · в очереди</string>
+    <string name="ai_status_working">ИИ · обрабатывается…</string>
+    <string name="ai_status_error">ИИ · ошибка — повторить</string>
+    <string name="ai_status_skipped">ИИ · пропущено</string>
+    <string name="label_summary">Кратко</string>
+    <string name="ai_regenerate">Пересоздать</string>
+    <string name="ai_make">Сделать</string>
+    <string name="menu_summary">Сделать краткое содержание</string>
+    <string name="ai_none">Краткого содержания пока нет</string>
+    <string name="ai_copied">Краткое содержание скопировано</string>
+
+    <string name="storage_note">Файлы .m4a хранятся в папке приложения:\nAndroid/data/com.ouou.voicerecorder/files/Music</string>
+</resources>

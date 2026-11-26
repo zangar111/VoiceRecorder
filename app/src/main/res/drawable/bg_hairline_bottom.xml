@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Фон с тонкой линией снизу -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape><solid android:color="@color/hairline" /></shape>
+    </item>
+    <item android:bottom="@dimen/hairline">
+        <shape><solid android:color="@color/paper" /></shape>
+    </item>
+</layer-list>

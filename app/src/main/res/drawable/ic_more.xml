@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Три точки: меню действий с записью -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/ink_muted"
+        android:pathData="M5,11h2v2h-2z M11,11h2v2h-2z M17,11h2v2h-2z" />
+</vector>

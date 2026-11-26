@@ -1,0 +1,37 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Тема приложения. Цвета берутся из colors.xml,
+         а для тёмной темы — из values-night/colors.xml -->
+    <style name="Base.Theme.VoiceRecorder" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/signal</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/ink</item>
+        <item name="colorAccent">@color/signal</item>
+        <item name="colorSurface">@color/paper</item>
+        <item name="colorSurfaceContainer">@color/panel</item>
+        <item name="colorSurfaceContainerHigh">@color/paper</item>
+        <item name="colorSurfaceContainerHighest">@color/panel</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorOnSurfaceVariant">@color/ink_muted</item>
+        <item name="colorOutline">@color/hairline</item>
+        <!-- Без розоватого оттенка, который Material подмешивает в диалоги и меню -->
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="colorControlNormal">@color/ink_muted</item>
+        <item name="android:colorBackground">@color/paper</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:textColorPrimary">@color/ink</item>
+        <item name="android:textColorSecondary">@color/ink_muted</item>
+        <item name="android:windowLightStatusBar">@bool/light_bars</item>
+        <!-- Почти прямые углы у диалогов и меню вместо больших скруглений -->
+        <item name="shapeAppearanceCornerExtraLarge">@style/Shape.Recorder</item>
+        <item name="shapeAppearanceCornerLarge">@style/Shape.Recorder</item>
+        <item name="shapeAppearanceCornerMedium">@style/Shape.Recorder</item>
+        <item name="shapeAppearanceCornerExtraSmall">@style/Shape.Recorder</item>
+    </style>
+
+    <style name="Theme.VoiceRecorder" parent="Base.Theme.VoiceRecorder" />
+
+    <style name="Shape.Recorder" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">3dp</item>
+    </style>
+</resources>

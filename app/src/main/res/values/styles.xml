@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Подпись в стиле маркировки на пульте: моноширинный шрифт, капс, разрядка -->
+    <style name="Text.Label" parent="">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">@dimen/text_label</item>
+        <item name="android:letterSpacing">0.14</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/ink_muted</item>
+    </style>
+
+    <!-- Заголовок верхней панели -->
+    <style name="Text.Title" parent="Text.Label">
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:letterSpacing">0.18</item>
+    </style>
+
+    <!-- Обычный текст: имена записей и т.п. -->
+    <style name="Text.Body" parent="">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textColor">@color/ink</item>
+    </style>
+
+    <!-- Цифры и технические данные: дата, длительность, размер -->
+    <style name="Text.Meta" parent="">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">@dimen/text_meta</item>
+        <item name="android:textColor">@color/ink_muted</item>
+    </style>
+
+    <!-- Большой таймер -->
+    <style name="Text.Timer" parent="">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textSize">@dimen/text_timer</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- Верхняя панель с тонкой линией снизу -->
+    <style name="TopBar" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/top_bar_height</item>
+        <item name="android:background">@drawable/bg_hairline_bottom</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">@dimen/space_s</item>
+        <item name="android:paddingEnd">@dimen/space_s</item>
+    </style>
+
+    <!-- Текстовая кнопка в верхней панели -->
+    <style name="TopBarAction" parent="Text.Label">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">@dimen/space_s</item>
+        <item name="android:paddingEnd">@dimen/space_s</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+
+    <!-- Строка выбора в настройках -->
+    <style name="OptionRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="android:paddingStart">@dimen/space_m</item>
+        <item name="android:paddingEnd">@dimen/space_m</item>
+        <item name="android:background">@drawable/bg_row</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- Квадратный индикатор выбора (вместо круглых радиокнопок) -->
+    <style name="OptionIndicator" parent="">
+        <item name="android:layout_width">14dp</item>
+        <item name="android:layout_height">14dp</item>
+        <item name="android:layout_marginEnd">@dimen/space_m</item>
+        <item name="android:background">@drawable/indicator_square</item>
+        <item name="android:duplicateParentState">true</item>
+    </style>
+</resources>

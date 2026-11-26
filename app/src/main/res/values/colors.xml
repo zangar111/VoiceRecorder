@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Палитра «студийный пульт», светлая версия: тёплая бумага и чернила -->
+    <color name="paper">#EEEAE1</color>        <!-- фон экрана -->
+    <color name="panel">#E5E0D5</color>        <!-- фон панелей и нажатых кнопок -->
+    <color name="ink">#1B1A17</color>          <!-- основной текст -->
+    <color name="ink_muted">#716B60</color>    <!-- подписи и второстепенный текст -->
+    <color name="hairline">#C8C0B1</color>     <!-- тонкие линии-разделители -->
+    <color name="signal">#D63F18</color>       <!-- единственный акцент: красный «REC» -->
+    <color name="wave_idle">#A29A8B</color>    <!-- волна, когда запись на паузе -->
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

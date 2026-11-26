@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Резервная копия (Android 11 и старше): ключ DeepSeek из secret.xml не копируем -->
+<full-backup-content>
+    <include domain="sharedpref" path="." />
+    <exclude domain="sharedpref" path="secret.xml" />
+</full-backup-content>

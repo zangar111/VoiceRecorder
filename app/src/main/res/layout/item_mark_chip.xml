@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Одна метка в плеере: время и слова рядом. Нажатие — переход к этому месту -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Text.Meta"
+    android:layout_width="wrap_content"
+    android:layout_height="32dp"
+    android:layout_marginEnd="@dimen/space_s"
+    android:background="@drawable/bg_chip"
+    android:gravity="center_vertical"
+    android:maxWidth="220dp"
+    android:paddingStart="10dp"
+    android:paddingEnd="10dp"
+    android:singleLine="true"
+    android:ellipsize="end"
+    android:textColor="@color/ink" />

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Диктофон VR-1</title>
+  <meta name="description" content="Диктофон с распознаванием речи и кратким содержанием">
+  <meta name="theme-color" content="#EEEAE1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Диктофон">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Тему ставим до отрисовки, чтобы не было «вспышки» светлого фона
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem('vr.theme') || '0');
+        if (t === 1) document.documentElement.setAttribute('data-theme', 'light');
+        if (t === 2) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
+  </script>
+  <!-- Необязательный локальный файл со встроенным ключом DeepSeek (не публикуется, см. README) -->
+  <script src="config.local.js" onerror="void 0"></script>
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= Экран записи ================= -->
+  <section id="screen-recorder" class="screen">
+    <header class="topbar">
+      <div class="title"><span class="brand-code">VR-1</span>&nbsp;Диктофон</div>
+      <div class="spacer"></div>
+      <button class="topbar-action" id="btnSettings">Настройки</button>
+    </header>
+
+    <div class="rec-body">
+      <div class="status-row">
+        <span class="lamp" id="lamp"></span>
+        <span class="label state" id="tvState">Готов</span>
+        <span class="meta format" id="tvFormat"></span>
+      </div>
+
+      <div class="timer-wrap">
+        <div class="timer-line">
+          <span class="timer" id="tvTimer">00:00</span><span class="tenths" id="tvTenths">.0</span>
+        </div>
+        <div class="meta file-name" id="tvFile">Нажмите на круг, чтобы начать</div>
+      </div>
+
+      <div class="section-head"><span class="label">Вход · Микрофон</span></div>
+      <div class="wave-box"><canvas id="waveform"></canvas></div>
+
+      <div class="section-head">
+        <span class="label">Текст</span>
+        <span class="tag" id="tvLang" hidden>RU</span>
+      </div>
+      <div class="transcript-box" id="transcriptBox"><span id="tvTranscript"></span></div>
+    </div>
+
+    <div class="controls">
+      <div class="control side">
+        <button class="glyph size-side" id="btnPause" aria-label="Пауза" disabled></button>
+        <span class="label" id="tvPauseLabel">Пауза</span>
+      </div>
+      <div class="control main">
+        <button class="glyph size-main" id="btnRecord" aria-label="Запись"></button>
+        <span class="label" id="tvRecordLabel">Запись</span>
+      </div>
+      <div class="control side">
+        <button class="glyph size-side" id="btnList" aria-label="Записи"></button>
+        <span class="label" id="tvListLabel">Записи</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Список записей ================= -->
+  <section id="screen-list" class="screen" hidden>
+    <header class="topbar">
+      <button class="icon-btn" id="btnListBack" aria-label="Назад">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="title">Записи</div>
+      <div class="spacer"></div>
+      <span class="meta" id="tvCount" style="padding: 0 12px; font-size: 13px;">00</span>
+    </header>
+
+    <div class="search-row">
+      <span class="label signal">Поиск</span>
+      <input id="etSearch" type="search" placeholder="слово из текста или название" autocomplete="off" enterkeyhint="search">
+      <button class="text-btn" id="btnClearSearch" hidden>Сброс</button>
+    </div>
+
+    <div class="list-wrap">
+      <ul class="list" id="list"></ul>
+      <div class="empty" id="tvEmpty" hidden></div>
+    </div>
+
+    <div class="player" id="player" hidden>
+      <div class="player-head">
+        <span class="label" id="tvPlayerName"></span>
+        <button class="speed-btn" id="btnSpeed">1×</button>
+      </div>
+      <div class="player-row">
+        <button class="glyph size-player" id="btnPlay" aria-label="Воспроизвести"></button>
+        <div class="seek" id="seek">
+          <div class="track"></div>
+          <div class="fill" id="seekFill"></div>
+          <div id="seekTicks"></div>
+          <div class="thumb" id="seekThumb"></div>
+        </div>
+        <span class="player-time" id="tvPlayerTime">00:00 / 00:00</span>
+      </div>
+      <div class="chips" id="marksList" hidden></div>
+
+      <div class="panel-section" id="summaryPanel" hidden>
+        <div class="head">
+          <span class="label signal">Кратко</span>
+          <button class="text-btn" id="btnSummaryCopy">Копировать</button>
+          <button class="text-btn" id="btnSummaryRegen">Пересоздать</button>
+        </div>
+        <div class="summary-text" id="tvSummary"></div>
+      </div>
+
+      <div class="panel-section" id="textPanel" hidden>
+        <div class="head">
+          <span class="label">Текст</span>
+          <button class="text-btn" id="btnTextCopy">Копировать</button>
+          <button class="text-btn" id="btnTextShare">Поделиться</button>
+          <button class="text-btn accent" id="btnTextExpand">Развернуть</button>
+        </div>
+        <div class="player-text" id="tvPlayerText"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Настройки ================= -->
+  <section id="screen-settings" class="screen" hidden>
+    <header class="topbar">
+      <button class="icon-btn" id="btnSettingsBack" aria-label="Назад">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="title">Настройки</div>
+    </header>
+    <div class="settings-scroll">
+      <div class="settings-section">
+        <span class="label">Качество записи</span>
+        <div id="presetRows"></div>
+      </div>
+
+      <div class="settings-section">
+        <span class="label">Распознавание речи</span>
+        <span class="label sub-label">Движок</span>
+        <div id="engineRows"></div>
+        <span class="label sub-label">Язык</span>
+        <div id="asrRows"></div>
+        <p class="note" id="asrNote"></p>
+      </div>
+
+      <div class="settings-section">
+        <span class="label">ИИ · DeepSeek</span>
+        <div class="key-box">
+          <input id="etKey" type="password" autocomplete="off" spellcheck="false" placeholder="API-ключ DeepSeek (sk-…)">
+          <button class="text-btn" id="btnKeyShow">Показать</button>
+        </div>
+        <div class="key-status">
+          <span class="meta" id="tvKeyStatus"></span>
+          <button class="text-btn accent" id="btnKeyCheck">Проверить</button>
+        </div>
+        <div id="autoSummaryRow"></div>
+        <p class="note">Ключ хранится только в этом браузере на этом устройстве. Ключ создаётся на platform.deepseek.com. Отправляется только распознанный текст, не звук.</p>
+      </div>
+
+      <div class="settings-section">
+        <span class="label">Оформление</span>
+        <div id="themeRows"></div>
+      </div>
+
+      <p class="note" style="padding: 20px 16px 32px;">Записи хранятся в памяти браузера на этом устройстве и никуда не отправляются. Очистка данных сайта удалит их — важные записи сохраните через «Поделиться».<br><br>Установить как приложение: в Safari — «Поделиться → На экран „Домой“», в Chrome и Edge — значок установки в адресной строке.</p>
+    </div>
+  </section>
+</div>
+
+<div id="toast" role="status"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

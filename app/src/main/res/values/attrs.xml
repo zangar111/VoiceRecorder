@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Атрибуты для нашей кнопки, которая сама рисует значок -->
+    <declare-styleable name="GlyphButton">
+        <attr name="glyph" format="enum">
+            <enum name="dot" value="0" />
+            <enum name="stop" value="1" />
+            <enum name="pause" value="2" />
+            <enum name="play" value="3" />
+            <enum name="list" value="4" />
+            <enum name="mark" value="5" />
+        </attr>
+        <attr name="primary" format="boolean" />
+    </declare-styleable>
+</resources>
